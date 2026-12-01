@@ -97,7 +97,7 @@ Where to run that command, in order:
 2. **The user's own computer** when this chat is linked to it (the `mcp__remote-devices__device_bash` tool is present). Copy the prepared folder there with the device file tools, then run the command in that folder.
 3. If neither is possible, give the user the exact command in a code block to paste into their terminal from the project folder (needs Node 18+). The signed URL expires, so generate it right before handing it over.
 
-**Route B — Netlify CLI with a token** (no connector). `npx -y netlify-cli deploy --dir <publish_dir> --site <name-or-id> --prod` with `NETLIFY_AUTH_TOKEN` set. For framework projects add `--build` so it builds locally first. `netlify deploy --allow-anonymous` makes a temporary site the user can claim within an hour — mention the time limit if you use it.
+**Route B — Netlify CLI with a token** (no connector). `npx -y netlify-cli deploy --dir <publish_dir> --site <name-or-id> --prod` with `NETLIFY_AUTH_TOKEN` set. Get the token from `openbot.list_api_keys` (name `NETLIFY_AUTH_TOKEN`) and pass it through its file path, e.g. `NETLIFY_AUTH_TOKEN="$(cat '<path>')" npx ...`. Never print it. For framework projects add `--build` so it builds locally first. `netlify deploy --allow-anonymous` makes a temporary site the user can claim within an hour — mention the time limit if you use it.
 
 **Route C — drag and drop (always works).** Zip the *built* publish folder (files at the zip root, not nested), send it to the user, and point them at https://app.netlify.com/drop — or to their project's Deploys tab to drop it onto the named site. Framework projects must be built first (`npm run build`) since a manual drop doesn't build when logged out.
 
